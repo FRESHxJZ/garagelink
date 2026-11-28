@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "532728842648",
+    "project_id": "garage-link-m0hmmx",
+    "storage_bucket": "garage-link-m0hmmx.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:532728842648:android:5c1cccbb0530829a9583ed",
+        "android_client_info": {
+          "package_name": "com.mycompany.garagelink"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "532728842648-l4c8gshpnfoee5ldd84k2nsme1c32e8q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtDTBOqCfeNQntw4GIWf5exGg7EpDAZww"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "532728842648-l4c8gshpnfoee5ldd84k2nsme1c32e8q.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "532728842648-7o5kodbgtrn7k16fsf2ev1rrjmntuglj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "edu.uri.csc305.f26t2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:532728842648:android:375a13b1b0856ca19583ed",
+        "android_client_info": {
+          "package_name": "edu.uri.csc305.f26t2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "532728842648-glnj22reqeor97o2m71hpuvuoa38esrr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "edu.uri.csc305.f26t2",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "532728842648-l4c8gshpnfoee5ldd84k2nsme1c32e8q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtDTBOqCfeNQntw4GIWf5exGg7EpDAZww"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "532728842648-l4c8gshpnfoee5ldd84k2nsme1c32e8q.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "532728842648-7o5kodbgtrn7k16fsf2ev1rrjmntuglj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "edu.uri.csc305.f26t2"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
