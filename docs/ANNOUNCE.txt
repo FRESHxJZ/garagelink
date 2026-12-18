@@ -1,1 +1,3 @@
-Introducing GarageLink: your one stop shop for searching for car parts at any skill level! Find the parts you need quickly and in one place.
+Find car parts with GarageLink. Search by vehicle and part, or list a part for sale with photos and a price.
+
+https://garage-link-m0hmmx.flutterflow.app/

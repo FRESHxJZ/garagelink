@@ -1,4 +1,3 @@
-
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge
@@ -25,45 +24,17 @@ Examples of unacceptable behavior include:
 * Publishing others' private information, such as a physical or email address, without their explicit permission
 * Other conduct which could reasonably be considered inappropriate in a professional setting
 
-## Distracted use of technology
+## Team agreements
 
-Distracted use of technology for purposes outside the scope of the project is not permitted.
-
-## Decisions
-
-Decisions will be made via consensus between team members
-
-## Attendance
-
-Absences should be notified at least one day ahead of time with valid reason. Members that miss meetings should do what they can to complete any work that they missed on their own before the next meeting or due date. 
-
-## Assignments
-
-Assignments will be made evenly through group consensus during meetings. Team members that miss completing assignments should make up the work they missed. If it is a recurring issue, the teacher will be contacted.
-
-## Participation
-
-A scrum meeting will be held every week. Additionally, team members should remain in contact through the group text. All members should acknowledge all text messages.
-
-## Meeting times/locations/mediums
-
-Meet at 3:30 on tuesday in engineering building
-
-## Agenda and Minutes/Notes
-
-A document should be kept that keeps track of the events of each meeting that is updated each time.
-
-## Promptness
-
-Lateness within reason will be tolerated, provided that notification is given through text message. If communication is clear, it should not be a problem. If it does become a recurring issue, the teacher will be notified.
-
-## Conversational Courtesies
-
-Everyone should display basic courtesy in conversation. Everyone should be given a chance to speak. Meetings can be left open ended to give people time to consider or change their mind on topics without feeling pressured. 
-
-## Enforcement/Feedback
-
-If something becomes an issue, it can be brought up to the group for discussion. If an agreement cannot be reached, the group should hold a vote to come to a decision.
+- **Focus.** Avoid unrelated technology use during meetings.
+- **Decisions.** Seek consensus. Discuss unresolved concerns as a group and vote if needed.
+- **Attendance.** Give at least one day's notice and a reason for an absence. Catch up before the next meeting or deadline.
+- **Assignments.** Divide work evenly by consensus. Make up missed work and notify the instructor if missed assignments recur.
+- **Participation.** Meet weekly for Scrum. Stay in touch through the group text and acknowledge messages.
+- **Schedule.** Meet on Tuesdays at 3:30 in the engineering building.
+- **Minutes.** Update the meeting notes after each meeting.
+- **Punctuality.** Text the group about delays. Notify the instructor if lateness becomes a pattern.
+- **Courtesy.** Give everyone time to speak and reconsider decisions without pressure.
 
 ## Enforcement Responsibilities
 
@@ -77,7 +48,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [INSERT CONTACT METHOD]. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement in a private message. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
@@ -123,8 +94,10 @@ For answers to common questions about this code of conduct, see the FAQ at [http
 [FAQ]: https://www.contributor-covenant.org/faq
 [translations]: https://www.contributor-covenant.org/translations
 
-![Ethan Vieira](https://drive.google.com/uc?export=view&id=1FhiVVjDc_bBE4-Xyl_JJ8ZT4h3Pigwpe)
-![Ben Pacheco] (https://drive.google.com/file/d/1tNYrRoG_VcfdK1ZEBIoEdxMlTMZG-N6A/view?usp=drive_link)
-! [Bryon Garcia] <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/c530bb2a-966c-4533-93a3-f5fdf5cecf4f" />
-![D'juan Lawton](https://drive.google.com/uc?export=view&id=11-34qOhjq3HkSKUt1HtB4GnoAb1wD43q)
-![Edrees Heidari](https://github.com/user-attachments/assets/fdd8fc2c-adb9-4c94-bd16-62cd6ffc328c)
+## Team acknowledgments
+
+- [Ethan Vieira](https://drive.google.com/uc?export=view&id=1FhiVVjDc_bBE4-Xyl_JJ8ZT4h3Pigwpe)
+- [Ben Pacheco](https://drive.google.com/file/d/1tNYrRoG_VcfdK1ZEBIoEdxMlTMZG-N6A/view?usp=drive_link)
+- [Bryon Garcia](https://github.com/user-attachments/assets/c530bb2a-966c-4533-93a3-f5fdf5cecf4f)
+- [D’juan Lawton](https://drive.google.com/uc?export=view&id=11-34qOhjq3HkSKUt1HtB4GnoAb1wD43q)
+- [Edrees Heidari](https://github.com/user-attachments/assets/fdd8fc2c-adb9-4c94-bd16-62cd6ffc328c)

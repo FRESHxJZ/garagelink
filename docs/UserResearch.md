@@ -1,45 +1,19 @@
-Observation 1:” What is the approximate  age of your vehicle”
+# GarageLink user research
 
-Observation Statement: We should focus on helping customers with both new and older vehicles find affordable, compatible replacement parts. Because our customers' vehicles range from 3 to 15 years old, different users will have different needs depending on the car's age.
- 
+## Vehicle age
 
-Supporting Data: 80% of our respondents have a a car ranging from 1 to 15 years leading to their being a wide range we have to cover.
+The survey summary reports that 80% of respondents had a vehicle between 1 and 15 years old. Its narrative gives a different lower bound of 3 years. Check the raw responses before using the range as a cutoff.
 
-Team Action (if any):
+**Design implication** — Let buyers enter a model year alongside the make and model so older vehicles are included.
 
+## Finding the right part
 
-Observation 2: “Biggest obstacle when searching for car parts” 
+Twelve of 23 respondents (52.2%) had trouble getting started or identifying the correct part. The responses do not establish why they struggled.
 
-Observation Statement: Our respondents struggle with knowing where to begin and how to know they are getting the right car part. This proves that many people either have a low level of car knowledge or that there are not enough resources for them to get what they need. Regardless, this data concludes that if we are beginner friendly and resourceful, our company can be successful.
+**Design implication** — Show an example search and keep vehicle details visible so a buyer can spot a mismatch.
 
-Supporting Data: Over half of our responses (12/23 = 52.17%) stated that they had issues with knowing where to start or finding the correct car part.
+## Comparing prices
 
-Team Action (if any): 
+Finding affordable replacement parts was somewhat difficult for 47.8% of respondents and difficult for 17.4%. Together, those groups account for 65.2% of responses.
 
-
-Observation 3: “If you have ever done repair on a car, how difficult did you find it to source reasonably priced replacement parts?”
-
-Observation Statement: A majority of respondents face at least some amount of difficulty when searching for reasonably priced parts for their car. This demonstrates that there is a market for a way to consolidate listings to find the best possible price more easily.
-
-Supporting Data: 47.8% of respondents stated that it was somewhat difficult, and 17.4% stated that it was difficult.
-
-Team Action (if any): ensure a smooth user experience when searching for parts, include a way to filter by prices
-
-
-Observation 4:
-
-Observation Statement:
-
-Supporting Data:
-
-Team Action (if any):
-
-
-Observation 5:
-
-Observation Statement:
-
-Supporting Data:
-
-Team Action (if any):
-
+**Design implication** — Show prices consistently and test whether a price filter helps buyers narrow their options.

@@ -1,57 +1,28 @@
-Google HEART Framework - [Click Here](https://docs.google.com/presentation/d/12Dx8TaXJJ3nIQOX73wU_5l21bSfiw_wlEPQSzQq9IQk/template/preview)
+# GarageLink HEART measurement plan
 
+[HEART planning template](https://docs.google.com/presentation/d/12Dx8TaXJJ3nIQOX73wU_5l21bSfiw_wlEPQSzQq9IQk/template/preview)
 
-# Heart Framework
+For each report, identify the build, date range, data source and sample size. Keep beta survey responses separate from in-app feedback. Report missing data as unavailable.
 
-The HEART framework focuses on five critical areas: Happiness, Engagement, Adoption, Retention, and Task Success. By utilizing this structured approach, our team will be able to pinpoint essential metrics that reflect our users' needs and experiences.
+| Goal | Metric | Calculation or source |
+| --- | --- | --- |
+| Happiness | Net Promoter Score | 100 × (ratings of 9–10 minus ratings of 0–6) / all valid 0–10 ratings, including 7–8. Use counts. |
+| Happiness | Survey reviews | Group comments by theme and count respondents per theme. |
+| Engagement | Feedback responses | Count submissions in `survey_responses` during the reporting period. |
+| Engagement | AI chatbot use | Count chatbot sessions only if instrumented. Exclude buyer and seller messages. |
+| Engagement | Time in app | Divide total engagement time by active users in Analytics. |
+| Engagement | Search click-through rate | Divide searches with a result click by searches displaying results. Requires both events. |
+| Adoption | Download rate | Divide store acquisitions by store listing visitors using the same reporting period. |
+| Adoption | Signup rate | Divide new users who register by new users who first open the app. |
+| Retention | Return rate | Divide first-time users active again on day seven by the original cohort with seven days of follow-up. |
+| Retention | Daily active users | Count distinct active users each day. |
+| Retention | Community visitors | Count distinct visitors only if a Community screen is tracked. |
+| Task success | Reviews | Count reviews that mention a successful or failed task. |
+| Task success | Seller ratings | Report the mean and number of ratings when collected. |
+| Task success | Sales | Count confirmed transactions separately from listings marked Sold. |
+| Task success | Discovery channels | Group survey answers by how respondents found GarageLink. |
+| Task success | Posts and listings | Count new `partListings` by `createdAt`. Report community posts separately if available. |
 
+## Coverage
 
-## Happiness
-
-Metric 1 - Net Promoter Score: Create event in analytics 
-
-Metric 2 - Survey Customer Reviews: 
-
-
-
-## Engagement 
-
-Metric 1 - Number of feedback responses: track using google analytics 
-
-Metric 2 - Track the number of uses of AI chat bot: 
-
-Metric 3 - Time spent by users on the app: track using google analytics 
-
-Metric 4 - Click through rate for searching for parts: 
-
-
-
-## Adoption
-
-Metric 1 - Download Rate: Track using firebase analytics
-
-Metric 2 - Adoption Rate: Firebase (Adoption via authentication signups)
-
-
-
-## Retention
-
-Metric 1 - Retention rate: Firebase Analytics (Tracking users who return to the app over time)
-
-Metric 2 - Daily Active Users: Firebase Analytics (Tracking the number of unique users who use the app daily)
-
-Metric 3 - Number of unique users: Firebase Analytics (Tracking the Number of unique users who visit the Community tab)
-
-
-
-## Task Success 
-
-Metric 1 - Reviews
-
-Metric 2 - Seller Ratings
-
-Metric 3 - Number of sales
-
-Metric 4 - Track how people found out about the app
-
-Metric 5 - Track number of posts and listings 
+The export includes listing and feedback records. It has no dedicated models for chatbot sessions, community posts, seller ratings or payment receipts. Verify external data sources before reporting those metrics.
