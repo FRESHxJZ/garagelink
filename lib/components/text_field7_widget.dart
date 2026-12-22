@@ -370,7 +370,8 @@ class _TextField7WidgetState extends State<TextField7Widget> {
                     widget.leadingIconPresent,
                     false,
                   ))
-                    widget.leadingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.leadingIcon, const SizedBox.shrink()),
                   Expanded(
                     flex: 1,
                     child: TextFormField(
@@ -477,7 +478,8 @@ class _TextField7WidgetState extends State<TextField7Widget> {
                     widget.trailingIconPresent,
                     false,
                   ))
-                    widget.trailingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.trailingIcon, const SizedBox.shrink()),
                 ],
               ),
             ),

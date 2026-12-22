@@ -4,6 +4,7 @@ import '/components/nav_item_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'bottom_nav_child_model.dart';
@@ -115,9 +116,11 @@ class _BottomNavChildWidgetState extends State<BottomNavChildWidget> {
                     highlightColor: Colors.transparent,
                     onTap: () async {
                       logFirebaseEvent('BOTTOM_NAV_CHILD_COMP_NavItem_ON_TAP');
-                      logFirebaseEvent('NavItem_navigate_to');
-
-                      context.pushNamed(MessagesPageWidget.routeName);
+                      logFirebaseEvent('NavItem_custom_action');
+                      await actions.openGarageMessages(
+                        context,
+                        '',
+                      );
                     },
                     child: wrapWithModel(
                       model: _model.navItemModel2,
@@ -145,10 +148,36 @@ class _BottomNavChildWidgetState extends State<BottomNavChildWidget> {
                   logFirebaseEvent('BOTTOM_NAV_CHILD_COMP_NavItem_ON_TAP');
                   logFirebaseEvent('NavItem_navigate_to');
 
-                  context.pushNamed(EditProfileWidget.routeName);
+                  context.pushNamed(ManageListingsWidget.routeName);
                 },
                 child: wrapWithModel(
                   model: _model.navItemModel3,
+                  updateCallback: () => safeSetState(() {}),
+                  child: NavItemWidget(
+                    label: 'Manage',
+                    icon: Icon(
+                      Icons.car_crash_sharp,
+                      color: FlutterFlowTheme.of(context).primaryText,
+                      size: 24.0,
+                    ),
+                    target: 'profile',
+                    selected: true,
+                  ),
+                ),
+              ),
+              InkWell(
+                splashColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                hoverColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: () async {
+                  logFirebaseEvent('BOTTOM_NAV_CHILD_COMP_NavItem_ON_TAP');
+                  logFirebaseEvent('NavItem_navigate_to');
+
+                  context.pushNamed(EditProfileWidget.routeName);
+                },
+                child: wrapWithModel(
+                  model: _model.navItemModel4,
                   updateCallback: () => safeSetState(() {}),
                   child: NavItemWidget(
                     label: 'Profile',

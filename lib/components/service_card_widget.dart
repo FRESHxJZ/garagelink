@@ -80,7 +80,8 @@ class _ServiceCardWidgetState extends State<ServiceCardWidget> {
                   borderRadius: BorderRadius.circular(12.0),
                   shape: BoxShape.rectangle,
                 ),
-                child: widget.icon!,
+                child: valueOrDefault<Widget>(
+                    widget.icon, const SizedBox.shrink()),
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,

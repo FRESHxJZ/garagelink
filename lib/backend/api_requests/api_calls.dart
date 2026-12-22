@@ -1,4 +1,6 @@
 import 'dart:convert';
+import '../schema/structs/index.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show Color, DateTimeRange;
 // Redundant when the data-type schema export already re-exports it.
@@ -23,10 +25,14 @@ class SearchAutomotivePartsCall {
     String? condition = '',
     String? location = '',
     int? radiusMiles,
+    double? latitude,
+    double? longitude,
+    String? authToken = '',
   }) async {
     final ffApiRequestBody = '''
 {
   "data": {
+    "includeNearbyCards": true,
     "part": ${part == null ? 'null' : '"${escapeStringForJson(part)}"'},
     "year": ${year == null ? 'null' : '"${escapeStringForJson(year)}"'},
     "make": ${make == null ? 'null' : '"${escapeStringForJson(make)}"'},
@@ -36,17 +42,18 @@ class SearchAutomotivePartsCall {
     "condition": ${condition == null ? 'null' : '"${escapeStringForJson(condition)}"'},
     "location": ${location == null ? 'null' : '"${escapeStringForJson(location)}"'},
     "radiusMiles": ${radiusMiles == null ? 'null' : '"${radiusMiles}"'},
-    "latitude": "<latitude>",
-    "longitude": "<longitude>"
+    "latitude": ${latitude == null ? 'null' : '"${latitude}"'},
+    "longitude": ${longitude == null ? 'null' : '"${longitude}"'}
   }
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'SearchAutomotiveParts',
       apiUrl:
-          'https://us-central1-garage-link-m0hmmx.cloudfunctions.net/testSearchAutomotiveParts',
+          'https://us-central1-garage-link-m0hmmx.cloudfunctions.net/searchAllParts',
       callType: ApiCallType.POST,
       headers: {
         'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authToken}',
       },
       params: {},
       body: ffApiRequestBody,
