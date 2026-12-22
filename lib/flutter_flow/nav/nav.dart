@@ -86,43 +86,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               appStateNotifier.loggedIn ? HomePageWidget() : LoginWidget(),
         ),
         FFRoute(
-          name: LoginWidget.routeName,
-          path: LoginWidget.routePath,
-          builder: (context, params) => LoginWidget(),
-        ),
-        FFRoute(
-          name: EditProfileWidget.routeName,
-          path: EditProfileWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => EditProfileWidget(),
-        ),
-        FFRoute(
           name: EmptyWidget.routeName,
           path: EmptyWidget.routePath,
           builder: (context, params) => EmptyWidget(),
-        ),
-        FFRoute(
-          name: HomePageWidget.routeName,
-          path: HomePageWidget.routePath,
-          builder: (context, params) => HomePageWidget(),
-        ),
-        FFRoute(
-          name: ProfileSetupWidget.routeName,
-          path: ProfileSetupWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => ProfileSetupWidget(),
-        ),
-        FFRoute(
-          name: SellPageWidget.routeName,
-          path: SellPageWidget.routePath,
-          builder: (context, params) => SellPageWidget(
-            listingRef: params.getParam(
-              'listingRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['partListings'],
-            ),
-          ),
         ),
         FFRoute(
           name: ManageListingsWidget.routeName,
@@ -150,9 +116,47 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
+          name: HomePageWidget.routeName,
+          path: HomePageWidget.routePath,
+          builder: (context, params) => HomePageWidget(),
+        ),
+        FFRoute(
+          name: EditProfileWidget.routeName,
+          path: EditProfileWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => EditProfileWidget(),
+        ),
+        FFRoute(
+          name: ProfileSetupWidget.routeName,
+          path: ProfileSetupWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => ProfileSetupWidget(),
+        ),
+        FFRoute(
           name: MessagesPageWidget.routeName,
           path: MessagesPageWidget.routePath,
           builder: (context, params) => MessagesPageWidget(),
+        ),
+        FFRoute(
+          name: LoginWidget.routeName,
+          path: LoginWidget.routePath,
+          builder: (context, params) => LoginWidget(),
+        ),
+        FFRoute(
+          name: SellPageWidget.routeName,
+          path: SellPageWidget.routePath,
+          builder: (context, params) => SellPageWidget(
+            listingRef: params.getParam(
+              'listingRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['partListings'],
+            ),
+            isEditing: params.getParam(
+              'isEditing',
+              ParamType.bool,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -272,6 +276,7 @@ class FFParameters {
     ParamType type, {
     bool isList = false,
     List<String>? collectionNamePath,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -290,6 +295,7 @@ class FFParameters {
       type,
       isList,
       collectionNamePath: collectionNamePath,
+      structBuilder: structBuilder,
     );
   }
 }

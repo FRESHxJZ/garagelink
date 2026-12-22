@@ -1,29 +1,30 @@
 import '/backend/api_requests/api_calls.dart';
+import '/backend/backend.dart';
 import '/components/bottom_nav_child_widget.dart';
 import '/components/buy_sell_widget.dart';
-import '/components/hometop_widget.dart';
 import '/components/searchbar_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'home_page_widget.dart' show HomePageWidget;
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 
 class HomePageModel extends FlutterFlowModel<HomePageWidget> {
   ///  Local state fields for this page.
 
-  String searchQuery = '\" \"';
+  String searchQuery = '';
 
-  int? selectedYear = 0;
+  int? selectedYear;
 
-  String selectedMake = '\" \"';
+  String selectedMake = '';
 
-  String selectedModel = '\" \"';
+  String selectedModel = '';
 
   String selectedCategory = 'All categories';
 
-  String selectedSeller = '\" \"';
+  String selectedSeller = '';
 
-  String selectedSubcategory = '\" \"';
+  String selectedSubcategory = '';
 
   List<String> subcategoryOptions = [];
   void addToSubcategoryOptions(String item) => subcategoryOptions.add(item);
@@ -36,11 +37,11 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
   void updateSubcategoryOptionsAtIndex(int index, Function(String) updateFn) =>
       subcategoryOptions[index] = updateFn(subcategoryOptions[index]);
 
-  String selectedEdition = '\" \"';
+  String selectedEdition = '';
 
-  String selectedCondition = '\" \"';
+  String selectedCondition = '';
 
-  String selectedLocation = '\" \"';
+  String selectedLocation = '';
 
   dynamic searchResults;
 
@@ -52,10 +53,45 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
 
   dynamic request;
 
+  List<dynamic> onlineResults = [];
+  void addToOnlineResults(dynamic item) => onlineResults.add(item);
+  void removeFromOnlineResults(dynamic item) => onlineResults.remove(item);
+  void removeAtIndexFromOnlineResults(int index) =>
+      onlineResults.removeAt(index);
+  void insertAtIndexInOnlineResults(int index, dynamic item) =>
+      onlineResults.insert(index, item);
+  void updateOnlineResultsAtIndex(int index, Function(dynamic) updateFn) =>
+      onlineResults[index] = updateFn(onlineResults[index]);
+
+  List<PartListingsRecord> garageLinkResults = [];
+  void addToGarageLinkResults(PartListingsRecord item) =>
+      garageLinkResults.add(item);
+  void removeFromGarageLinkResults(PartListingsRecord item) =>
+      garageLinkResults.remove(item);
+  void removeAtIndexFromGarageLinkResults(int index) =>
+      garageLinkResults.removeAt(index);
+  void insertAtIndexInGarageLinkResults(int index, PartListingsRecord item) =>
+      garageLinkResults.insert(index, item);
+  void updateGarageLinkResultsAtIndex(
+          int index, Function(PartListingsRecord) updateFn) =>
+      garageLinkResults[index] = updateFn(garageLinkResults[index]);
+
+  List<SearchResultItemStruct> combinedSearchResults = [];
+  void addToCombinedSearchResults(SearchResultItemStruct item) =>
+      combinedSearchResults.add(item);
+  void removeFromCombinedSearchResults(SearchResultItemStruct item) =>
+      combinedSearchResults.remove(item);
+  void removeAtIndexFromCombinedSearchResults(int index) =>
+      combinedSearchResults.removeAt(index);
+  void insertAtIndexInCombinedSearchResults(
+          int index, SearchResultItemStruct item) =>
+      combinedSearchResults.insert(index, item);
+  void updateCombinedSearchResultsAtIndex(
+          int index, Function(SearchResultItemStruct) updateFn) =>
+      combinedSearchResults[index] = updateFn(combinedSearchResults[index]);
+
   ///  State fields for stateful widgets in this page.
 
-  // Model for TopBar.
-  late HometopModel topBarModel;
   // Model for Buy-Sell component.
   late BuySellModel buySellModel;
   // Model for TextField.
@@ -83,7 +119,7 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
   // State field(s) for SubCategory widget.
   String? subCategoryValue;
   FormFieldController<String>? subCategoryValueController;
-  // State field(s) for Seller widget.
+  // State field(s) for seller widget.
   FormFieldController<List<String>>? sellerValueController;
   String? get sellerValue => sellerValueController?.value?.firstOrNull;
   set sellerValue(String? val) =>
@@ -100,12 +136,13 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
   ApiCallResponse? apiResultkfz;
   // Stores action output result for [Backend Call - API (SearchAutomotiveParts)] action in searchbutton widget.
   ApiCallResponse? apiResultg1k;
+  // Stores action output result for [Firestore Query - Query a collection] action in searchbutton widget.
+  List<PartListingsRecord>? garageLinkQuery;
   // Model for BottomNavChild component.
   late BottomNavChildModel bottomNavChildModel;
 
   @override
   void initState(BuildContext context) {
-    topBarModel = createModel(context, () => HometopModel());
     buySellModel = createModel(context, () => BuySellModel());
     textFieldModel = createModel(context, () => SearchbarModel());
     bottomNavChildModel = createModel(context, () => BottomNavChildModel());
@@ -113,7 +150,6 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
 
   @override
   void dispose() {
-    topBarModel.dispose();
     buySellModel.dispose();
     textFieldModel.dispose();
     yearFocusNode?.dispose();

@@ -12,12 +12,15 @@ class BottomNavChildModel extends FlutterFlowModel<BottomNavChildWidget> {
   late NavItemModel navItemModel2;
   // Model for NavItem.
   late NavItemModel navItemModel3;
+  // Model for NavItem.
+  late NavItemModel navItemModel4;
 
   @override
   void initState(BuildContext context) {
     navItemModel1 = createModel(context, () => NavItemModel());
     navItemModel2 = createModel(context, () => NavItemModel());
     navItemModel3 = createModel(context, () => NavItemModel());
+    navItemModel4 = createModel(context, () => NavItemModel());
   }
 
   @override
@@ -25,5 +28,6 @@ class BottomNavChildModel extends FlutterFlowModel<BottomNavChildWidget> {
     navItemModel1.dispose();
     navItemModel2.dispose();
     navItemModel3.dispose();
+    navItemModel4.dispose();
   }
 }

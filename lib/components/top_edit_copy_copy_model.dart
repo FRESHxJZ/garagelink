@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'button8_widget.dart' show Button8Widget;
+import 'top_edit_copy_copy_widget.dart' show TopEditCopyCopyWidget;
 import 'package:flutter/material.dart';
 
-class Button8Model extends FlutterFlowModel<Button8Widget> {
+class TopEditCopyCopyModel extends FlutterFlowModel<TopEditCopyCopyWidget> {
   @override
   void initState(BuildContext context) {}
 

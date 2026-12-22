@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'button5_widget.dart' show Button5Widget;
+import 'top_edit_copy_widget.dart' show TopEditCopyWidget;
 import 'package:flutter/material.dart';
 
-class Button5Model extends FlutterFlowModel<Button5Widget> {
+class TopEditCopyModel extends FlutterFlowModel<TopEditCopyWidget> {
   @override
   void initState(BuildContext context) {}
 

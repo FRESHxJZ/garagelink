@@ -1,11 +1,12 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/custom_cloud_functions/custom_cloud_function_response_manager.dart';
 import '/components/bottom_nav_child_widget.dart';
-import '/components/chat_top_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'chat_page_model.dart';
@@ -68,14 +69,96 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: (FFMainAxisAlignment.spaceBetween).flutterValue,
             children: [
-              wrapWithModel(
-                model: _model.chatTopModel,
-                updateCallback: () => safeSetState(() {}),
-                child: ChatTopWidget(
-                  leadingIconPresent: false,
-                  trailingIconPresent: false,
-                  subtitlePresent: false,
+              Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.rectangle,
                 ),
+                child: Stack(
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.center).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.start).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional(0.0, -1.0),
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 48.0, 0.0, 8.0),
+                              child: Text(
+                                'Messages',
+                                textAlign: TextAlign.start,
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
+                                      font: GoogleFonts.inter(
+                                        fontWeight: FontWeight.bold,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                      fontSize: 22.0,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FontWeight.bold,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.spaceBetween).flutterValue,
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional(0.0, 0.0),
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                5.0, 0.0, 0.0, 0.0),
+                            child: InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                logFirebaseEvent('CHAT_PAGE_PAGE_Icon_ON_TAP');
+                                logFirebaseEvent('Icon_navigate_back');
+                                context.safePop();
+                              },
+                              child: Icon(
+                                Icons.arrow_back_rounded,
+                                color: FlutterFlowTheme.of(context).primaryText,
+                                size: 24.0,
+                              ),
+                            ),
+                          ),
+                        ),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8.0),
+                          child: Image.asset(
+                            'assets/images/logo.png',
+                            width: 50.0,
+                            height: 50.0,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                thickness: 2.0,
+                color: FlutterFlowTheme.of(context).alternate,
               ),
               FutureBuilder<List<MessagesRecord>>(
                 future: queryMessagesRecordOnce(
@@ -212,6 +295,7 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
               ),
               Row(
                 mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: (FFMainAxisAlignment.center).flutterValue,
                 children: [
                   Container(
                     width: 200.0,
@@ -318,8 +402,51 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                   Align(
                     alignment: AlignmentDirectional(1.0, -1.0),
                     child: FFButtonWidget(
-                      onPressed: () {
-                        print('SendButton pressed ...');
+                      onPressed: () async {
+                        logFirebaseEvent('CHAT_PAGE_PAGE_SendButton_ON_TAP');
+                        logFirebaseEvent('SendButton_cloud_function');
+                        try {
+                          final result = await FirebaseFunctions.instanceFor(
+                                  region: 'us-central1')
+                              .httpsCallable('sendListingMessage')
+                              .call({
+                            "conversationId": widget.conversationRef!.id,
+                            "messageText": _model.textController.text,
+                          });
+                          _model.cloudFunctionbpr =
+                              SendListingMessageCloudFunctionCallResponse(
+                            data: result.data,
+                            succeeded: true,
+                            resultAsString: result.data.toString(),
+                            jsonBody: result.data,
+                          );
+                        } on FirebaseFunctionsException catch (error) {
+                          _model.cloudFunctionbpr =
+                              SendListingMessageCloudFunctionCallResponse(
+                            errorCode: error.code,
+                            succeeded: false,
+                          );
+                        }
+
+                        if (_model.cloudFunctionbpr!.succeeded!) {
+                          logFirebaseEvent('SendButton_show_snack_bar');
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                '',
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).secondary,
+                            ),
+                          );
+                        }
+
+                        safeSetState(() {});
                       },
                       text: 'Send',
                       options: FFButtonOptions(

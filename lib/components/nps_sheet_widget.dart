@@ -121,7 +121,8 @@ class _NpsSheetWidgetState extends State<NpsSheetWidget> {
                       logFirebaseEvent(
                           'NPS_SHEET_ChoiceChips_vd48t6j1_ON_FORM_W');
                       logFirebaseEvent('ChoiceChips_update_component_state');
-
+                      _model.selectedScore =
+                          functions.toInt(_model.choiceChipsValue!);
                       safeSetState(() {});
                     },
                     selectedChipStyle: ChipStyle(
@@ -353,8 +354,7 @@ class _NpsSheetWidgetState extends State<NpsSheetWidget> {
                             size: 'medium',
                             fullWidth: false,
                             loading: false,
-                            disabled: !((_model.selectedScore != null) &&
-                                (_model.selectedScore != null)),
+                            disabled: false,
                           ),
                         ),
                       ),

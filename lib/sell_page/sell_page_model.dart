@@ -1,5 +1,5 @@
+import '/backend/backend.dart';
 import '/components/bottom_nav_child_widget.dart';
-import '/components/sell_top_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'sell_page_widget.dart' show SellPageWidget;
@@ -66,8 +66,8 @@ class SellPageModel extends FlutterFlowModel<SellPageWidget> {
 
   ///  State fields for stateful widgets in this page.
 
-  // Model for sellTop component.
-  late SellTopModel sellTopModel;
+  // Stores action output result for [Backend Call - Read Document] action in sellPage widget.
+  PartListingsRecord? editingListing;
   // State field(s) for partName widget.
   FocusNode? partNameFocusNode;
   TextEditingController? partNameTextController;
@@ -92,33 +92,33 @@ class SellPageModel extends FlutterFlowModel<SellPageWidget> {
   FocusNode? modelFocusNode;
   TextEditingController? modelTextController;
   String? Function(BuildContext, String?)? modelTextControllerValidator;
-  // State field(s) for Condition widget.
-  FormFieldController<List<String>>? conditionValueController;
-  String? get conditionValue => conditionValueController?.value?.firstOrNull;
-  set conditionValue(String? val) =>
-      conditionValueController?.value = val != null ? [val] : [];
   // State field(s) for Category widget.
   String? categoryValue;
   FormFieldController<String>? categoryValueController;
   // State field(s) for SubCategory widget.
   String? subCategoryValue;
   FormFieldController<String>? subCategoryValueController;
+  // State field(s) for Condition widget.
+  FormFieldController<List<String>>? conditionValueController;
+  String? get conditionValue => conditionValueController?.value?.firstOrNull;
+  set conditionValue(String? val) =>
+      conditionValueController?.value = val != null ? [val] : [];
   bool isDataUploading_uploadedPartImages = false;
   List<FFUploadedFile> uploadedLocalFiles_uploadedPartImages = [];
   List<String> uploadedFileUrls_uploadedPartImages = [];
 
+  // Stores action output result for [Backend Call - Create Document] action in PostPart widget.
+  PartListingsRecord? document;
   // Model for BottomNavChild component.
   late BottomNavChildModel bottomNavChildModel;
 
   @override
   void initState(BuildContext context) {
-    sellTopModel = createModel(context, () => SellTopModel());
     bottomNavChildModel = createModel(context, () => BottomNavChildModel());
   }
 
   @override
   void dispose() {
-    sellTopModel.dispose();
     partNameFocusNode?.dispose();
     partNameTextController?.dispose();
 

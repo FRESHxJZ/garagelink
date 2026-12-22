@@ -1,5 +1,6 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'searchbar_model.dart';
@@ -368,12 +369,25 @@ class _SearchbarWidgetState extends State<SearchbarWidget> {
                     widget.leadingIconPresent,
                     true,
                   ))
-                    widget.leadingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.leadingIcon, const SizedBox.shrink()),
                   Expanded(
                     flex: 1,
                     child: TextFormField(
                       controller: _model.inputTextController,
                       focusNode: _model.inputFocusNode,
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.inputTextController',
+                        Duration(milliseconds: 0),
+                        () async {
+                          logFirebaseEvent(
+                              'SEARCHBAR_COMP_Input_ON_TEXTFIELD_CHANGE');
+                          logFirebaseEvent('Input_execute_callback');
+                          await widget.onSubmit?.call(
+                            _model.inputTextController.text,
+                          );
+                        },
+                      ),
                       onFieldSubmitted: (_) async {
                         logFirebaseEvent(
                             'SEARCHBAR_COMP_Input_ON_TEXTFIELD_SUBMIT');
@@ -483,7 +497,8 @@ class _SearchbarWidgetState extends State<SearchbarWidget> {
                     widget.trailingIconPresent,
                     false,
                   ))
-                    widget.trailingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.trailingIcon, const SizedBox.shrink()),
                 ],
               ),
             ),
